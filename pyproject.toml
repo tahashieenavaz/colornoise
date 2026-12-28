@@ -1,32 +1,82 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel", "setuptools_scm"]
+requires = [
+    "setuptools>=77.0",
+    "setuptools-scm>=8.0",
+]
 build-backend = "setuptools.build_meta"
+
 
 [project]
 name = "colornoise"
-version = "0.0.11"
-authors = [
-  { name="Taha Shieenavaz", email="tahashieenavaz@gmail.com" },
-]
-description = "Different variants of colored noise implemented in PyTorch."
-readme = "README.md"
+dynamic = ["version"]
+
+description = "A short description of the project."
+readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.9"
+
+license = "MIT"
+license-files = ["LICENSE*"]
+
+authors = [
+    { name = "Taha Shieenavaz", email = "tahashieenavaz@gmail.com" },
+]
+
+keywords = ["noise", "signal", "processing"]
+
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
+
 dependencies = ["torch"]
-keywords = ["reinforcement learning", "sum tree", "min tree", "data structure"]
-license = { file = "LICENSE" }
-urls = { Homepage="https://github.com/tahashieenavaz/colornoise", Repository="https://github.com/tahashieenavaz/colornoise", Documentation="https://github.com/tahashieenavaz/colornoise#readme" }
+
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "twine",
+]
+
+
+[project.urls]
+Homepage = "https://github.com/tahashieenavaz/colornoise"
+Repository = "https://github.com/tahashieenavaz/colornoise"
+Documentation = "https://github.com/tahashieenavaz/colornoise#readme"
+Issues = "https://github.com/tahashieenavaz/colornoise/issues"
+Changelog = "https://github.com/tahashieenavaz/colornoise/blob/main/CHANGELOG.md"
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 
 [tool.setuptools.packages.find]
-where = ["."]
-exclude = ["tests*", "docs*"]
+where = ["src"]
+exclude = [
+    "tests*",
+    "docs*",
+    "scripts*",
+]
+
 
 [tool.setuptools.package-data]
-colornoise = ["*.md", "*.txt"]
+colornoise = ["*.md", "*.txt", "*.png"]
+
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
