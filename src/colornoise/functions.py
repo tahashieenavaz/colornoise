@@ -1,10 +1,6 @@
 import torch
 
 
-def blue_noise(x):
-    return colored_noise(x, beta=-1.0)
-
-
 def violet_noise(x):
     return colored_noise(x, beta=-2.0)
 
