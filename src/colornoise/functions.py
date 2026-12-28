@@ -1,5 +1,4 @@
 import torch
-import torch.fft
 
 
 def colored_noise(x: torch.Tensor, beta: float):
