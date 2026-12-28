@@ -1,10 +1,6 @@
 import torch
 
 
-def white_noise(x):
-    return torch.randn_like(x)
-
-
 def pink_noise(x):
     return colored_noise(x, beta=1.0)
 
