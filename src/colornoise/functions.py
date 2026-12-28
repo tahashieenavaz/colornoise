@@ -1,10 +1,6 @@
 import torch
 
 
-def pink_noise(x):
-    return colored_noise(x, beta=1.0)
-
-
 def brown_noise(x):
     return colored_noise(x, beta=2.0)
 
